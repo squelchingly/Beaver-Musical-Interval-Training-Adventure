@@ -2091,9 +2091,108 @@ html[data-animations=on] #lesson[data-action=true] .lessonRing{animation:guidePu
 .lessonChoice img,.lessonChoice svg,#itemMenu .yummyHeart{width:32px;height:30px;object-fit:contain;vertical-align:middle}
 #lessonPractice{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:none;background:#14281f;overflow:hidden}
 #lessonPractice iframe{border:0;width:100%;height:calc(100% - 45px);display:block}
+
+/* 6D: limit native gesture suppression to movement controls. */
+#explorePad,#explorePad button{
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ -webkit-user-drag:none;touch-action:none
+}
+.runTabs .playerTrack .runPlayerLevel{display:flex;gap:.28em;min-width:0;white-space:nowrap}
+.playerTrack .runPlayerLevel span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.playerTrack{grid-template-columns:minmax(0,1fr)}
+#treasureTracker{display:flex;align-items:center;gap:5px;font:600 clamp(11px,1.25vw,13px)/1.2 system-ui;margin-top:3px;color:#ffe39b}
+#treasureTracker .lootChest{width:19px;height:17px;flex:none;position:static}
+#trek #grove .dialogueStack{display:flex;flex-direction:column;flex:1;min-width:0;height:100%;justify-content:center}
+#trek #grove #battleDialogueRow .dialogueStack #biteMsg{flex:1;min-height:0;height:auto;overflow:auto}
+#trek #grove #battleDialogueRow #itemsHint{font:700 12px/1.12 system-ui!important;max-height:28px;overflow:auto;border:0;padding:1px 4px;flex:none;box-sizing:border-box}
+#trek #grove #turnDamageMultiplier{font:600 clamp(10px,1.2vw,13px)/1.13 system-ui!important;white-space:normal}
+#trek #grove #turnDamageMultiplier .damageBoostParts{font-size:inherit}
+
+/* Phone controls share the safe content box. Size the map from the space
+   left by the actual HUD and controls, including wrapped text and hints. */
+@media (max-width:760px) and (orientation:portrait), (max-width:950px) and (max-height:520px) and (orientation:landscape){
+ #explorePane .exploreActions{grid-template-columns:minmax(min-content,1fr);justify-items:center}
+ #explorePane #exploreItems{min-width:calc((100% - 14px)/3);white-space:nowrap}
+ #explorePane #exploreMapWrap{width:auto;height:100%;place-self:center;min-width:0}
+}
+@media (max-width:760px) and (orientation:portrait){
+ #trek .battleDamage{grid-template-columns:auto}
+ #adventure:not([hidden]) #explorePane:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);container-type:inline-size
+ }
+ #explorePane #exploreMapWrap{max-height:55cqw}
+}
+@media (max-width:950px) and (max-height:520px) and (orientation:landscape){
+ #explorePane:not(:has(#exploreHint:not([hidden]))) #exploreMapWrap{grid-row:4/6}
+ #explorePane #exploreMapWrap{max-height:max(100px,100dvh - 200px)}
+}
+/* Independent name rows can wrap to different heights. Keep both HP bars
+   on the same baseline without reserving a second line in the arena. */
+@media (max-width:760px) and (orientation:portrait), (max-width:950px) and (max-height:520px) and (orientation:landscape){
+ #trek #grove #vitals>div>:is(#life,#barkHP){grid-row:1}
+ #trek #grove #vitals>div>:is(.combatName,b){grid-row:2}
+}
+#gameTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#starterDialog .starterDialogHead h2{padding-left:0}
+#earLab{
+ --leaf:#264737;--cream:#fff3d4;--gold:#e6c477;
+ box-sizing:border-box;width:min(660px,96vw);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 8px);
+ max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);
+ margin:auto;padding:12px;background:#172f25;color:var(--cream);border:2px solid #a6ac7d;
+ border-radius:12px;text-align:center;overflow:auto;overscroll-behavior:contain;
+ font-size:1rem;line-height:1.25;scrollbar-width:thin
+}
+#earLab::backdrop{background:#0e201aeb}
+#earLab :is(h2,h3,p){color:inherit;margin:9px 0;line-height:1.2}
+#earLab h2{font-size:clamp(1.05rem,4.6vw,1.45rem)}
+#earLab h3,#earLab .earCount{color:var(--gold)}
+#earLab .earTop,#earLab .earRow,#earLab .earHeading{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:5px 0}
+#earLab .earTop{margin-top:0;border-bottom:1px solid #627e62;padding-bottom:6px}
+#earLab .earTop svg{height:27px;width:38px}
+#earLab .earHeading b{margin-right:auto;text-align:left}
+#earLab .earGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}
+#earLab :is(.w,.c){grid-template-columns:repeat(3,minmax(0,1fr))}
+#earLab .earRow>*{flex:1}
+#earLab button{
+ min-width:0;min-height:41px;height:auto;padding:5px 3px;line-height:1.12;font-size:1rem;
+ background:var(--leaf);color:var(--cream);border:1px solid #839d78;border-bottom-width:3px;
+ border-radius:7px;box-shadow:none;touch-action:manipulation;translate:none;transform:none
+}
+#earLab .earHeading button{min-height:32px;font-size:.87rem;padding-inline:7px}
+#earLab button[aria-pressed=true]{background:#cce4ae;border-color:#9bb67e;color:#172f25}
+#earLab .answers button:not([aria-pressed=true]){background:#f6e8c7;color:#243829;border-color:#b39d75}
+#earLab button.brass{background:var(--gold);border-color:#af8840;color:#272516}
+#earLab button:enabled:is(:active,:focus-visible){outline:2px solid white;outline-offset:-3px}
+#earLab button:disabled{opacity:.52}
+#earLab progress{width:100%;height:7px;margin:5px 0}
+#earLab .earScore{font-size:2rem;color:var(--gold);margin:22px auto}
+#earLab details{background:#233e32;color:var(--cream);padding:8px;margin:5px 0;text-align:left;border:1px solid #56745a;border-radius:6px;font:14px/1.45 system-ui}
+#earLab summary{color:var(--rank,#e2e7d9);cursor:pointer}
+#earLab details small{display:block;color:#f5efd9}
+#earLab details i{display:block;background:var(--rank,#adb9ac);height:4px;margin-top:4px}
+#earLab [data-rank="1"]{--rank:#e7bd76}
+#earLab [data-rank="2"]{--rank:#92ccff}
+#earLab [data-rank="3"]{--rank:#9eeaa2}
+.earMedal{position:fixed;inset:15% 0 auto;margin:auto;max-width:86vw;width:fit-content;z-index:9999;pointer-events:none;color:#ffe59c;background:#163a2b;border:2px solid #ffd975;border-radius:8px;padding:12px}
+@media(max-width:540px){
+ #earLab{padding:7px;font-size:.91rem}
+ #earLab button{font-size:.86rem;min-height:37px}
+ #earLab .earGrid{gap:4px}
+ #earLab .earHeading button{font-size:.79rem}
+ #earLab .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #earLab .earGrid.i button{font-size:.78rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #earLab{width:min(890px,96vw);padding:5px 9px}
+ #earLab .answers{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #earLab button{min-height:33px;font-size:.85rem;padding:2px}
+ #earLab :is(.earTop,.earRow,p,h2,.earGrid){margin:3px 0}
+ #earLab .earPrompt{margin:0}
+}
 </style></head><body><main>
 <div id="topHud"><header><div id="profile"><h1>Beaver Adventure</h1><div id="headerStats"><span id="woodBadge" data-icon="log" aria-label="Wood balance"><b id="woodBalance">0</b></span><button id="shopbtn" class="quiet" data-woodshop aria-haspopup="dialog">Woodshop</button><button id="characterBtn" aria-haspopup="dialog" data-icon="hat"> Beaver</button><button id="optionsBtn" class="quiet" aria-haspopup="dialog" aria-label="Adventure Options">Options</button></div></div><div id="statusLine"><span id="lvl"></span><p id="hot" aria-live="polite"></p></div><div id="meter"><svg id="flames" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><g id="fireShapes"></g></svg><div id="bar" role="progressbar" aria-label="Player XP progress to next Player Level" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div><span id="amount"></span></div><span id="playerGain" hidden></span><div id="streak"></div></div></header><nav id="gameTabs" aria-label="Game sections">
 <button id="advtab" aria-controls="adventure" aria-pressed="true" data-icon="tree"><span>Adventure</span></button>
+<button data-practice data-icon="note"><span>Practice</span></button>
 
 <button id="damtab" aria-controls="damPanel" aria-pressed="false" data-icon="dam"><span>Build a Dam</span></button>
 
@@ -2120,7 +2219,7 @@ html[data-animations=on] #lesson[data-action=true] .lessonRing{animation:guidePu
 </div>
 <div id="explorePane" hidden>
  <nav class="runTabs" aria-label="Game sections"><div class="playerTrack"><span class="runPlayerLevel" data-player-level></span><progress max="10" value="0" aria-label="Player XP"></progress><small></small><b hidden></b></div><span class="runWood" data-icon="log" aria-label="Wood balance"><b data-run-wood>0</b></span><button type="button" class="quiet" data-woodshop aria-haspopup="dialog">Woodshop</button><button type="button" class="quiet" data-run-beaver aria-haspopup="dialog">Beaver</button><button type="button" class="quiet" data-run-page="3">Mastery</button><button type="button" class="quiet" data-run-page="1">Build a Dam</button><button type="button" class="quiet" data-run-options aria-haspopup="dialog">Options</button></nav>
-<div class="exploreHeader"><div><strong id="exploreBiome"></strong><small id="exploreStage"></small></div><div class="exploreHeaderActions"><button id="exploreMobileOptions" class="quiet" type="button" aria-haspopup="dialog" aria-label="Adventure Options">Options</button><button id="exploreExit" class="quiet">Exit current run</button></div></div>
+<div class="exploreHeader"><div><strong id="exploreBiome"></strong><small id="exploreStage"></small><div id="treasureTracker" role="status"></div></div><div class="exploreHeaderActions"><button id="exploreMobileOptions" class="quiet" type="button" aria-haspopup="dialog" aria-label="Adventure Options">Options</button><button id="exploreExit" class="quiet">Exit current run</button></div></div>
  <div class="exploreVitals">
   <div><label for="exploreHP">HP <span id="exploreHPText"></span></label><progress id="exploreHP" value="1" max="1"></progress></div>
   <div class="exploreXPBox"><span id="exploreGain" hidden></span><label for="exploreXP">Starter XP <span id="exploreXPText"></span></label><progress id="exploreXP" value="0" max="1"></progress></div>
@@ -2139,10 +2238,10 @@ html[data-animations=on] #lesson[data-action=true] .lessonRing{animation:guidePu
 <div id="battleLayout"><div id="grove">
 <div id="battleScene"><div id="vitals"><div><strong class="combatName" id="combatHeroName"></strong><small id="combatStats"></small><b id="beaverHP"></b><progress id="life" aria-label="Beaver HP"></progress><div id="battleXP"><div><strong id="advXPLevel"></strong><span id="battleStreak" aria-label="Current Adventure streak">Streak 0</span><span id="advXPAmount"></span></div><progress id="advXP" aria-label="Starter XP progress" max="10" value="0"></progress><span id="advXPGain" hidden role="status"></span></div><span id="turnDamageMultiplier" aria-label="Current damage multiplier">Damage 1x</span></div><div id="treeVitals"><strong class="combatName" id="combatTreeName"></strong><b id="treeHP"></b><progress id="barkHP" aria-label="Tree HP"></progress><div id="treeStatus" role="status" hidden></div></div></div><div id="arenaViewport"><div id="camera" aria-hidden="true"><img id="groveBackdrop" alt="" aria-hidden="true" decoding="sync" hidden><div id="fighter"></div><div id="enemy"></div><div id="skillFX" aria-hidden="true"></div><div id="artilleryBuddy" aria-hidden="true" hidden></div><b id="impact"></b></div><div id="travelBanner" role="status" hidden></div></div></div>
 <div id="battleDock">
-<div id="battleDialogueRow"><div id="biteMsg" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Battle dialogue" tabindex="0"></div><div id="turns" role="img"></div></div>
+<div id="battleDialogueRow"><div class="dialogueStack"><p id="itemsHint" role="status" hidden></p><div id="biteMsg" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Battle dialogue" tabindex="0"></div></div><div id="turns" role="img"></div></div>
 <div id="battleActionStrip"><div id="monsterChargeLabel" role="status" hidden></div><div id="abilityPanel" role="group" aria-label="Choose a battle ability" hidden><div id="abilityGrid"></div><small id="abilityHelp" class="srBattle"></small></div></div>
 <div class="battleControls"><div class="trailLine"><div class="sideButtons"><button id="itemsBtn" aria-haspopup="dialog" aria-describedby="itemsHint">Items</button><button id="listen" data-icon="play"> Replay</button><button type="button" class="quiet" id="battleSpeed" aria-pressed="false">2x Speed</button><button hidden id="battleSkills" aria-haspopup="dialog">Learnset</button></div></div>
-<p id="itemsHint" role="status" hidden></p><div id="answerPanel"><h2 id="bitePrompt">Identify the interval</h2><div class="families" id="biteFamilies"><b>Minor</b><b class="otherFamily" id="biteOther" hidden>Other</b><b>Major</b></div><div id="bites"></div></div><div id="battlePanelSlot"></div></div>
+<div id="answerPanel"><h2 id="bitePrompt">Identify the interval</h2><div class="families" id="biteFamilies"><b>Minor</b><b class="otherFamily" id="biteOther" hidden>Other</b><b>Major</b></div><div id="bites"></div></div><div id="battlePanelSlot"></div></div>
 <div id="battleFeed"><div id="commonNotice" role="status" hidden><span id="noticeChestArt" class="chestInlineArt" aria-hidden="true"></span><div class="noticeCopy"><span class="noticeKind" id="noticeRarity">Common Chest</span><strong class="noticeReward" id="noticeReward"></strong></div><button class="brass" id="noticeOpen">Open chest</button></div></div>
 <span id="runRecord"></span></div></div></div>
 </div>
@@ -2191,8 +2290,9 @@ html[data-animations=on] #lesson[data-action=true] .lessonRing{animation:guidePu
 <p id="introText" role="status"></p>
 <form id="nameForm" hidden><input id="nameInput" maxlength="16" autocomplete="off" enterkeyhint="done" aria-label="Your name" placeholder="Your name" required><button class="brass">Enter</button></form>
 <button id="introNext" hidden>Click to continue</button></dialog>
+<dialog id="earLab" aria-label="Practice"></dialog>
 <dialog id="starterDialog" aria-labelledby="starterTitle">
- <div class="starterDialogHead"><h2 id="starterTitle">Choose your starter</h2><button id="starterClose" class="quiet" type="button" aria-label="Close starter menu">×</button></div><p class="pathIntro">Each starter learns four abilities at Starter Levels 1, 4, 7 and 10 and follows the same evolution milestones. Each adventure is saved separately.</p><p id="starterSlotNotice" role="status"></p>
+ <div class="starterDialogHead"><h2 id="starterTitle">Choose your starter</h2><button data-practice class="brass">Practice</button><button id="starterClose" class="quiet" type="button" aria-label="Close starter menu">×</button></div><p class="pathIntro">Each starter learns four abilities at Starter Levels 1, 4, 7 and 10 and follows the same evolution milestones. Each adventure is saved separately.</p><p id="starterSlotNotice" role="status"></p>
  <div id="starterCards" role="group" aria-label="Starter choices"></div>
  <div class="pathButtons"><button id="starterCancel" class="quiet" disabled>Restart Run</button><button id="starterConfirm" class="brass" disabled>Continue Current Adventure</button></div>
 </dialog>
@@ -2260,12 +2360,14 @@ const protectedFields=["starterPath","xp","adventureV1","adventureRecords","adve
 function soundSave(key,value){
  if(value==null||value==="")return false;
  try{
+  if(key==="openingSeenV1")return value==="1";
   if(key==="battleLesson")return ["new","done"].includes(value);
   if(["xp","wood","damStage","yummyWood","reallyGoodWood"].includes(key))return Number.isFinite(+value)&&+value>=0;
   if(["beaverName","sound","woodTutorialV1","mamaCurve"].includes(key))return true;
   if(["activeStarterSlotV1","originalStarterSlotV1"].includes(key))return ["mystical","mossy","powerful"].includes(value);
   const o=JSON.parse(value);
   if(!o||typeof o!=="object"||Array.isArray(o)||!Object.keys(o).length)return false;
+  if(key==="earTrainingV1")return validEarSave(o);
   if(key==="starterPath")return soundSave("activeStarterSlotV1",o.starter);
   if(key==="playerProgressV1")return Number.isFinite(o.xp)&&o.xp>=0&&Number.isFinite(o.sacred);
   if(key==="adventureV1")return [o.hp,o.tree,o.treeMax,o.cleared,o.chain,o.stage,o.kind].every(Number.isFinite)&&
@@ -2289,12 +2391,15 @@ function protectSave(key,value){
 }
 function recoverSaves(){
  try{
-  const fields=["originalStarterSlotV1","activeStarterSlotV1","beaverName","playerProgressV1","adventureSkillsV1","beaverGameOptionsV1","sound","woodTutorialV1","battleLesson"];
+  const fields=["openingSeenV1","earTrainingV1","originalStarterSlotV1","activeStarterSlotV1","beaverName","playerProgressV1","adventureSkillsV1","beaverGameOptionsV1","sound","woodTutorialV1","battleLesson"];
   for(const prefix of ["","slot:mystical:","slot:mossy:","slot:powerful:"])for(const key of protectedFields)fields.push(prefix+key);
   for(const key of fields){
    const path="beaverThreePathsV1:"+key,primary=localStorage.getItem(path),backup=localStorage.getItem(backupPrefix+key),name=key.split(":").pop();
    const empty=name==="xp"&&+primary===0&&+backup>0||
     name==="playerProgressV1"&&soundSave(name,primary)&&soundSave(name,backup)&&JSON.parse(primary).xp===0&&JSON.parse(backup).xp>0;
+   if(name==="woodTutorialV1"&&["presented","done"].includes(backup)&&!["presented","done"].includes(primary)){
+    localStorage.setItem(path,backup);continue
+   }
    if(!empty&&soundSave(name,primary)){
     if(backup===null)protectSave(key,primary)
    }else if(soundSave(name,backup))localStorage.setItem(path,backup);
@@ -2314,7 +2419,7 @@ const starterSlotValid=id=>starterSlotIDs.includes(id);
 const starterSlotActiveKey=starterSavePrefix+"activeStarterSlotV1";
 const starterSlotOriginalKey=starterSavePrefix+"originalStarterSlotV1";
 const starterLaunchKey=starterSavePrefix+"launchSelectedStarterV1";
-const starterSharedKeys=new Set(["beaverName","beaverGameOptionsV1","sound","adventureSkillsV1","playerProgressV1","woodTutorialV1","battleLesson"]);
+const starterSharedKeys=new Set(["openingSeenV1","earTrainingV1","beaverName","beaverGameOptionsV1","sound","adventureSkillsV1","playerProgressV1","woodTutorialV1","battleLesson"]);
 let originalStarterSlot=null,selectedStarterSlot=null;
 try{
  // The pre-slot adventure remains at its exact original save keys, with no data copied or erased.
@@ -2550,7 +2655,12 @@ function paintBattleXP(p,global=playerProg()){
  $("advXP").max=p.max;$("advXP").value=p.into;
  $("fill").dataset.animating="no";$("fill").style.width=global.pct+"%";
  $("amount").textContent=amountText(global.into)+"/"+global.max+" Player XP";$("bar").setAttribute("aria-valuetext",global.into+" of "+global.max+" Player XP");$("bar").setAttribute("aria-valuenow",Math.round(global.pct));
- for(const el of document.querySelectorAll("[data-player-level]")){el.textContent="Player Level "+global.l;el.title=Math.floor(global.into)+"/"+global.max+" Player XP";
+ for(const el of document.querySelectorAll("[data-player-level]")){const label=(beaverName||"Player")+" Level "+global.l;
+  if(el.dataset.label!==label){
+   const name=document.createElement("span");name.textContent=beaverName||"Player";
+   el.replaceChildren(name," Level "+global.l);el.dataset.label=label
+  }
+  el.title=label+" · "+Math.floor(global.into)+"/"+global.max+" Player XP";
   const track=el.closest(".playerTrack");
   if(track){
    const bar=track.querySelector("progress");bar.max=global.max;bar.value=global.into;
@@ -3371,7 +3481,7 @@ function knownAbilities(l=starterLevel()){
  return starterProfile().learnset.filter((_,i)=>l>=learnLevels[i])
 }
 const abilityDefs={
- wizard:{name:"Wizardry",cd:5,mult:1.5,kind:"magic",desc:"150% Magic · Burn (10% max HP per subsequent turn)"},
+ wizard:{name:"Wizardry",cd:5,mult:1.5,kind:"magic",desc:"1.5× Magic direct damage · Burn (10% of tree max HP each subsequent turn)"},
  army:{name:"Beaver Army",cd:5,mult:1.8,kind:"physical",desc:"10 hits · 18% Attack each"},
  song:{name:"Queen of Tibet",cd:5,mult:1.25,kind:"magic",desc:"125% Magic · Infatuate · Skip next tree attack"},
  lightning:{name:"All-Knowing Beaver",cd:8,mult:3,kind:"magic",desc:"Summon the All-Knowing Beaver · 3× Magic · Shock: 1.15x direct damage for 3 turns"},
@@ -3950,8 +4060,10 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("keyup",e=>{const key=keyForWalk(e);if(key&&walkKeys.delete(key)){if(trek?.exploring)e.preventDefault();releaseWalking()}});
 for(const [id,vec] of [["exploreUp",[0,-1]],["exploreDown",[0,1]],["exploreLeft",[-1,0]],["exploreRight",[1,0]]]){
- const b=$(id);b.addEventListener("pointerdown",e=>{if(!explorerCanMove()||(e.button!=null&&e.button!==0))return;e.preventDefault();b.setPointerCapture?.(e.pointerId);walkPointers.set(e.pointerId,vec);startWalking()});
- for(const event of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(event,e=>{walkPointers.delete(e.pointerId);releaseWalking()});
+ const b=$(id);
+ for(const event of ["contextmenu","selectstart","dragstart"])b.addEventListener(event,e=>e.preventDefault());
+ b.addEventListener("pointerdown",e=>{if(!explorerCanMove()||(e.button!=null&&e.button!==0))return;e.preventDefault();b.setPointerCapture?.(e.pointerId);walkPointers.set(e.pointerId,vec);startWalking()});
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(event,e=>{if(walkPointers.delete(e.pointerId))releaseWalking()});
  b.addEventListener("click",e=>{if(e.detail===0&&explorerCanMove()){moveExplorer(trek,...vec,8);stopExplorer()}})
 }
 window.addEventListener("blur",()=>stopExplorer());window.addEventListener("pagehide",()=>stopExplorer());
@@ -4644,8 +4756,23 @@ function nearbyTreasure(a){
  const id=activeBiome(a),records=a.treasures||{};
  return (treasureSpots[id]||[]).filter(s=>records[s.id]&&!records[s.id].collected&&Math.hypot(s.x-a.explore.x,s.y-a.explore.y)<=treasureReach).sort((x,y)=>Math.hypot(x.x-a.explore.x,x.y-a.explore.y)-Math.hypot(y.x-a.explore.x,y.y-a.explore.y))[0]||null
 }
+function updateTreasureTracker(a,id,records){
+ const tracker=$("treasureTracker"),spots=treasureSpots[id]||[];
+ const left=spots.filter(s=>!records[s.id]?.collected).length;
+ const bossAhead=a.exploring&&a.cleared<((a.explore.zone+1)*BIOME_STAGES);
+ const key=[id,left,spots.length,bossAhead].join("/");
+ if(tracker.dataset.key===key)return;
+ tracker.dataset.key=key;tracker.hidden=!spots.length;
+ tracker.innerHTML=chestOpeningArt(0);
+ tracker.dataset.phase=left?"closed":"opened";
+ const text=document.createElement("span");
+ text.textContent=left?"Treasure chests remaining: "+left+"/"+spots.length:"All treasure chests collected!";
+ if(!left&&bossAhead)text.append(document.createElement("br"),"Continue exploring until you defeat the boss tree.");
+ tracker.append(text)
+}
 function drawTreasures(a,id,ox,oy){
  const records=ensureTreasures(a,id),host=$("worldTreasures");
+ updateTreasureTracker(a,id,records);
  const spots=treasureSpots[id]||[],key=id+":"+spots.map(s=>[records[s.id].reward.tier,records[s.id].collected]).join("/");
  if(host.dataset.key!==key){
   host.dataset.key=key;
@@ -4994,7 +5121,7 @@ function showItems(){
   journal.healTutorialShown=true;a.healHint=true;storeJournal()
  }
  const hint=a?.healHint?(yummy+goodWood)?"Your health is at 50% or less! Open Items and use a healing wood.":"Your health is at 50% or less! Reward chests can contain healing wood.":"";
- $("itemsHint").hidden=!hint;$("itemsHint").textContent=hint;
+ $("itemsHint").hidden=!hint;$("itemsHint").textContent=hint?(yummy+goodWood?"Low HP! Heal in Items.":"Low HP! Find healing wood in chests."):"";
  $("itemsBtn").dataset.hint=hint&&(yummy+goodWood)?"yes":"";
  $("itemsBtn").innerHTML=icon("chest")+" Items ("+(yummy+goodWood)+")";
  $("itemsBtn").disabled=!a||a.parked||a.paused||a.over||adventurePanelOpen();
@@ -5035,7 +5162,7 @@ function saveTrek(a=trek){
  if(!a||a.over||a.lessonDemo)return;
  const {treasures,exploreProgress,battleDamStage,battleDamGold,turns,cleared,hp,chain,tree,treeMax,treeLevel,kind,mult,stage,interval,root,earned,wood,mode,way,healHint,pendingCommon,cooldowns,armed,burn,burnSource,artilleryTurns,artillerySource,infatuated,guard,stagger,path,pathAt,forkPending,sageChecked,sagePending,vigor,parked,parkedElapsed,missed,missedIDs,message,shock,armedAuto,autoSuppressed,lastAuto,checkpointRetry,checkpointFrom,biomeSeed,biomeLegacyThrough,biomeStage,travelStage,explore,exploring,checkpointExplore}=a;
  const answerElapsed=a.parked?parkedElapsed:Number.isFinite(a.tabElapsed)?a.tabElapsed:Number.isFinite(a.askedAt)?Date.now()-a.askedAt:null;
- try{gameSave.setItem(advKey,JSON.stringify({pendingTurn:a.pendingTurn,answerElapsed,treasures,exploreProgress,battleDamStage,battleDamGold,turns,cleared,hp,chain,tree,treeMax,treeLevel,kind,mult,stage,interval,root,earned,wood,mode,way,healHint,pendingCommon,cooldowns,armed,burn,burnSource,artilleryTurns,artillerySource,infatuated,guard,stagger,path,pathAt,forkPending,sageChecked,sagePending,vigor,parked,parkedElapsed,missed,missedIDs,message,shock,armedAuto,autoSuppressed,lastAuto,checkpointRetry,checkpointFrom,biomeSeed,biomeLegacyThrough,biomeStage,travelStage,explore,exploring,checkpointExplore,rangerBalance:1}))}catch(e){$("saveWarning").hidden=false}
+ try{gameSave.setItem(advKey,JSON.stringify({earId:a.earId,pendingTurn:a.pendingTurn,answerElapsed,treasures,exploreProgress,battleDamStage,battleDamGold,turns,cleared,hp,chain,tree,treeMax,treeLevel,kind,mult,stage,interval,root,earned,wood,mode,way,healHint,pendingCommon,cooldowns,armed,burn,burnSource,artilleryTurns,artillerySource,infatuated,guard,stagger,path,pathAt,forkPending,sageChecked,sagePending,vigor,parked,parkedElapsed,missed,missedIDs,message,shock,armedAuto,autoSuppressed,lastAuto,checkpointRetry,checkpointFrom,biomeSeed,biomeLegacyThrough,biomeStage,travelStage,explore,exploring,checkpointExplore,rangerBalance:1}))}catch(e){$("saveWarning").hidden=false}
 }
 function loadTrek(){
  try{
@@ -5099,7 +5226,7 @@ function startTrek(){
  enterTrail()
 }
 function finishTrek(retry){
- if(!trek||!retry)return;
+ if(!trek||!retry||trek===retry)return;
  stopCombatSounds();
  trek=retry;saveTrek();
  $("bites").replaceChildren();$("commonNotice").hidden=true;$("listen").disabled=false;
@@ -5112,7 +5239,9 @@ function finishTrek(retry){
   $("damTip").showModal()
  }
  if(queuedAdventurePage!==null){const which=queuedAdventurePage;queuedAdventurePage=null;page(which)}
+ scheduleWoodTutorial()
 }
+$("damTip").addEventListener("close",scheduleWoodTutorial);
 function enterTrail(){
  if(!starterPlayable(starterPath.starter)){presentStarter(true,true);return}
  $("bites").dataset.skin=look.btn;
@@ -5295,7 +5424,7 @@ function beginTree(msg,transition=false){
  treeLabels();
  msg+="\nA Lv "+a.treeLevel+" "+(a.mult===2?"Boss ":"")+modes[a.mode][0]+" tree appeared!";
  const rise=fieldArt(!transition),pool=battlePool(a).filter(n=>n!==a.interval);
- a.interval=pool[Math.floor(Math.random()*pool.length)];a.root=Math.floor(Math.random()*10)-5;a.way=pickWay(a.mode);a.askedAt=null;
+ a.earId=earQuestionId();a.interval=pickSound(pool);a.root=soundRoot();a.way=pickWay(a.mode);a.askedAt=null;
  autoSelect(a);showBites();renderBite(msg);saveTrek();
  const ready=()=>{
   $("encounterVeil").hidden=true;a.paused=false;
@@ -5318,7 +5447,7 @@ function showBites(){
  $("trek").style.setProperty("--mobile-answer-rows",Math.max(1,rows));
  $("trek").dataset.answerRows=String(rows);$("trek").dataset.answerMode=a.mode==="chord"?"chord":"interval";
  $("bitePrompt").textContent=a.mode==="chord"?"Identify the chord":"Identify the interval";
- if(!choices.includes(a.interval)){a.interval=choices[Math.floor(Math.random()*choices.length)];a.root=Math.floor(Math.random()*10)-5}
+ if(!choices.includes(a.interval)){a.interval=choices[Math.floor(Math.random()*choices.length)];a.root=soundRoot()}
  $("bites").replaceChildren(...choices.map(i=>{
   const b=document.createElement("button");b.textContent=names[i-1];b.dataset.i=i;
   placeInterval(b,i,choices);const missed=a.missedIDs?.includes(i);if(missed)b.className="missed";
@@ -5334,8 +5463,8 @@ const timeBonus=a=>{
 };
 function newBite(msg){
  const a=trek,pool=battlePool(a).filter(n=>n!==a.interval);
- a.interval=pool[Math.floor(Math.random()*pool.length)];
- a.root=Math.floor(Math.random()*10)-5;
+ a.earId=earQuestionId();a.interval=pickSound(pool);
+ a.root=soundRoot();
  a.way=pickWay(a.mode);
  a.askedAt=null;a.missed=false;a.missedIDs=[];
  autoSelect(a);showBites();renderBite(msg);if(!maybePark(a)&&!maybeSwitchAdventureTab(a))playTree()
@@ -5392,7 +5521,7 @@ function gauge(el,label,to,text,wait=impactAt()){
 /* wait for both the attack and the gauge before moving on */
 const hitLength=clashTime=>Math.max(clashTime,impactAt()+drainTime()+battleMs(150));
 // Keep exact combat calculations; only the display rounds to the nearest 0.05x.
-const displayMultiplier=n=>(Math.round(n*20)/20).toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"x";
+const displayMultiplier=n=>Number(n.toFixed(3))+"×";
 function damageFactors(chain,vigor,shock){
  const sources=[];
  if(chain>=5)sources.push({label:"Streak",factor:chain>=10?2:1.5});
@@ -5405,10 +5534,13 @@ function updateDamageReadout(a){
  const kind=abilityDefs[a.armed]?.kind||"physical",attackMult=(invigoration(a)?2:1)*shockBoost(a);
  const boost=a.turnDamage||damageFactors(a.chain+1,invigoration(a),shockTurns(a));
  const hud=$("turnDamageMultiplier"),total=document.createElement("span"),parts=document.createElement("span");
- total.className="damageBoostTotal";total.textContent="Damage "+displayMultiplier(boost.mult);
+ total.className="damageBoostTotal";total.textContent="Total damage boost: "+displayMultiplier(boost.mult);
  parts.className="damageBoostParts";
- for(const source of damageFactors(a.chain+1,invigoration(a),shockTurns(a)).sources){
-  const item=document.createElement("span");item.className="damageBoostPart";item.textContent=source.label+" "+displayMultiplier(source.factor)+(source.label==="Invigorated"&&source.turns?" ("+source.turns+" turn"+(source.turns===1?"":"s")+" remaining)":"");
+ if(!boost.sources.length)parts.textContent="No active damage boosts";
+ for(const source of boost.sources){
+  const item=document.createElement("span");item.className="damageBoostPart";
+  const detail=source.turns?source.turns+(source.turns===1?" turn":" turns"):source.factor===2?"10+":"5+";
+  item.textContent=source.label+" ("+detail+"): "+displayMultiplier(source.factor);
   if(source.turns)item.title=source.turns+" turn"+(source.turns===1?"":"s")+" remaining"+(a.turnDamage?" at start of attack":"");
   parts.append(item)
  }
@@ -5504,9 +5636,10 @@ function bite(b,i,afterStreak=false){
   });return
  }
  const a=trek,previousBurn=!!a.burn,previousArtillery=a.artilleryTurns||0,initialTree=a.tree,oldChain=a.chain;
+ recordEarAdventure(a,i);
  const armed=a.armed&&hasAbility(a.armed)&&abilityDefs[a.armed]&&abilityCharge(a,a.armed)===0?a.armed:null;
  $("biteMsg").dataset.msg="";
- a.turnDamage=null;a.turns=(a.turns||0)+1;a.missed=i!==a.interval;a.striking=false;a.autoSuppressed=false;
+ a.turnDamage=null;a.turns=(a.turns||0)+1;a.missed=!soundCorrect(a.interval,i);a.striking=false;a.autoSuppressed=false;
  const vigorAtStart=invigoration(a),shockAtStart=shockTurns(a),invigorated=vigorAtStart>0,shocked=shockAtStart>0;
  if(invigorated)a.vigor=vigorAtStart-1;
  if(shocked)a.shock=shockAtStart-1;
@@ -5657,8 +5790,21 @@ function speak(el,text){
 function introSay(text,next){
  speak($("introText"),text);$("introNext").hidden=!next
 }
+// Ignore default zero-valued records created by the boot initializers.
+function openingAlreadySeen(){
+ try{
+  return gameSave.getItem("openingSeenV1")==="1"||!!(beaverName||originalStarterSlot||
+   starterPath.starter||starterXP||playerProgress.xp||playerProgress.sacred||record.best||
+   record.total||wood||damStage||woodTutorialState||lessonStatus==="done"||
+   gameSave.getItem("earTrainingV1"))
+ }catch(e){return !!(beaverName||starterPath.starter||starterXP)}
+}
+function rememberOpening(){
+ try{gameSave.setItem("openingSeenV1","1")}catch(e){storageNotice()}
+}
 function startOpening(){
  if(openingFinished||introStep)return;
+ rememberOpening();
  $("trailMenu").hidden=$("trek").hidden=true;hideExplorer();
  $("introSage").src=$("sage").src;
  $("nameForm").hidden=true;$("nameInput").value="";
@@ -5693,7 +5839,7 @@ $("nameForm").onsubmit=e=>{
 };
 $("nameForm").onclick=e=>e.stopPropagation();
 $("intro").addEventListener("cancel",e=>e.preventDefault());
-$("intro").addEventListener("close",()=>{
+function finishOpening(){
  clearTimeout(introTimer);introStep=0;introSoundPending=false;
  if(openingFinished)return;
  openingFinished=true;
@@ -5706,7 +5852,8 @@ $("intro").addEventListener("close",()=>{
   saveTrek(trek)
  }
  trailMenu();showXp();presentStarter(true,true)
-});
+}
+$("intro").addEventListener("close",finishOpening);
 
 /* first click: each gain hops into its stat; second click: continue */
 let gainStep=0,gainTimer;
@@ -5882,14 +6029,16 @@ function noteWoodTutorial(){
 }
 function maybeStartWoodTutorial(){
  if(globalThis.lessonActive)return false;
- if(woodTutorialState!=="pending"||woodGuideStep||!openingFinished||!starterPath.starter||document.querySelector("dialog[open]"))return false;
+ if(practiceMode||$("adventure").inert||woodTutorialState!=="pending"||woodGuideStep||!openingFinished||!starterPath.starter||document.querySelector("dialog[open]"))return false;
  // A reward (including all growth and chest acknowledgements), combat animation,
  // encounter or fork must resolve first. A paused tab visit is already safe.
  const a=trek;
- if(a&&!a.parked&&(a.over||a.paused||a.pendingCommon||a.sagePending||a.forkPending||a.buddyTicking))return false;
+ if(a&&!a.parked&&(a.over||a.paused||a.pendingCommon||a.sagePending||a.forkPending||a.buddyTicking||a.exploreProgress||a.pendingTurn))return false;
  woodGuideStep="intro";
  if(!$("adventure").hidden)suspendAdventureVisit(a);
- $("woodTutorial").showModal();return true
+ $("woodTutorial").showModal();
+ // Persist presentation immediately, even if the player reloads before choosing.
+ saveWoodTutorial("presented");return true
 }
 function finishWoodTutorial(){
  saveWoodTutorial("done");woodGuideStep="";
@@ -6214,7 +6363,316 @@ function beginPractice(){
  gameOptions.animations=flags[0]==="1";still=!gameOptions.animations;gameOptions.effects=flags[1]==="1";renderOptions();
  starterPath={starter:id,seen:[]};openingFinished=true;page(5);trek=newJourney(1);trek.checkpointRetry=false;beginTree("Practice")
 }
+// These declarations are also available during early recovery.
+function validEarSave(o){
+ const id=n=>Number.isInteger(n)&&n>0&&n<=20;
+ const way=w=>['up','down','both'].includes(w);
+ const config=c=>Array.isArray(c?.ids)&&c.ids.every(id)&&Array.isArray(c.ways)&&c.ways.every(way)&&['free','quiz'].includes(c.mode);
+ const count=s=>Number.isInteger(s?.n)&&Number.isInteger(s.c)&&Array.isArray(s.recent);
+ if(o?.version!==1||!config(o.config)||!o.stats||!o.best||!o.last||!Array.isArray(o.history))return false;
+ if(!o.history.every(h=>typeof h?.key==='string'&&h.key.split('/').length===3&&Number.isInteger(h.score)&&Number.isInteger(h.fixed)))return false;
+ if(!Object.values(o.stats).every(s=>count(s)&&Object.values(s.modes||{}).every(count)&&Object.values(s.byWay||{}).every(count)))return false;
+ const z=o.quiz;
+ if(!z)return true;
+ return config(z.config)&&z.config.ids.length>=2&&Array.isArray(z.q)&&z.q.length===10&&
+  z.q.every(q=>z.config.ids.includes(q?.id)&&Number.isInteger(q.root)&&way(q.way))&&
+  Array.isArray(z.answers)&&z.answers.length<=10&&z.answers.every(id)&&
+  Array.isArray(z.review)&&z.review.every(a=>a===null||id(a))&&
+  (z.answers.length===10?o.history.length>0&&Number.isInteger(z.score):z.score==null&&!z.review.length)
+}
+function pickSound(pool){return pool[Math.floor(Math.random()*pool.length)]}
+function soundRoot(){return Math.floor(Math.random()*10)-5}
+function soundCorrect(target,answer){return target===answer}
+function earQuestionId(){return Date.now().toString(36)+'-'+crypto.getRandomValues(new Uint32Array(1))[0]}
+const earWays={up:'Ascending',down:'Descending',both:'Harmonic'};
+const earAll=[...intervalIDs,...chordIDs];
+const earData=(()=>{
+ try{const o=JSON.parse(gameSave.getItem('earTrainingV1'));if(validEarSave(o))return o}catch{}
+ return {version:1,config:{ids:intervalIDs.slice(0,7),ways:['up'],adaptive:false,mode:'free'},stats:{},best:{},last:{},history:[],corrections:0}
+})();
+function saveEar(){
+ try{gameSave.setItem('earTrainingV1',JSON.stringify(earData))}catch{storageNotice()}
+}
+function earRate(s){return s?.n?s.c/s.n:0}
+function earMean(a){return a.reduce((n,x)=>n+x,0)/a.length}
+function earRank(s){
+ if(!s||s.n<10)return 0;
+ const r=earMean(s.recent);
+ return r<.6?1:r<.9?2:3
+}
+function earCount(map,key,hit){
+ const s=map[key]??={n:0,c:0,recent:[]};
+ s.n++;s.c+=hit;s.recent.push(hit);if(s.recent.length>20)s.recent.shift();
+ return s
+}
+function earRecord(q,answer,mode){
+ const hit=+soundCorrect(q.id,answer),s=earCount(earData.stats,q.id,hit);
+ earCount(s.modes??={},mode,hit);
+ if(!isChord(q.id))earCount(s.byWay??={},q.way,hit);
+ const errors=s.errors??={};
+ if(!hit)errors[answer]=(errors[answer]||0)+1;
+ if(earRank(s)===3&&!s.celebrated){s.celebrated=true;return q.id}
+}
+function recordEarAdventure(a,i){
+ if(practiceMode||globalThis.lessonActive||a.lessonDemo||a.missedIDs?.length||!a.interval)return;
+ try{
+  const slot=starterPath.starter;
+  if(!a.earId){a.earId=earQuestionId();saveTrek(a)}
+  if(earData.last[slot]===a.earId)return;
+  earData.last[slot]=a.earId;
+  const mastered=earRecord({id:a.interval,way:a.way},i,'Adventure');
+  saveEar();if(mastered)earCelebrate([mastered])
+ }catch{storageNotice()}
+}
+function earKey(c){return [c.ids.join('.'),c.ids.some(i=>!isChord(i))?c.ways.join('.'):'chord',+c.adaptive].join('/')}
+function earConfusion(ids){
+ let best=null,count=0;
+ for(const id of ids)for(const [wrong,n] of Object.entries(earData.stats[id]?.errors||{})){
+  if(n>count&&ids.includes(+wrong)){best=[id,+wrong,n];count=n}
+ }
+ return best
+}
+function earWeighted(pool,weight){
+ const weights=pool.map(weight);let r=Math.random()*weights.reduce((a,b)=>a+b,0);
+ return pool.find((_,i)=>(r-=weights[i])<0)??pool.at(-1)
+}
+function earWeight(s){return !s?3:1+2*(1-earMean(s.recent))+1/Math.sqrt(s.n)}
+function earQuestion(c,id,prev){
+ const s=earData.stats[id];
+ const way=isChord(id)?'both':c.adaptive?earWeighted(c.ways,w=>earWeight(s?.byWay?.[w])):pickSound(c.ways);
+ let root=soundRoot();
+ if(root===prev?.root)root=(root+6+Math.floor(Math.random()*9))%10-5;
+ return {id,root,way}
+}
+function earQuiz(c){
+ const q=[],used={},ranks=[0,1,2,3].map(r=>c.ids.filter(i=>earRank(earData.stats[i])===r));
+ const tickets=[];
+ if(c.adaptive){
+  for(const r of [1,1,1,1,1,1,2,2,3,3])if(ranks[r].length)tickets.push(r);
+  if(ranks[0].length){tickets.splice(0,Math.max(0,tickets.length-8));tickets.push(0,0)}
+ }
+ // Fill missing categories from the least sampled eligible sounds.
+ const ids=[];
+ for(let j=0;j<10;j++){
+  let pool=ranks[tickets[j]]||c.ids;
+  const min=Math.min(...pool.map(i=>used[i]||0));
+  if(!c.adaptive||tickets[j]===0||tickets[j]===undefined)
+   pool=pool.filter(i=>(used[i]||0)===min);
+  const id=earWeighted(pool,i=>{
+   const s=earData.stats[i];
+   return c.adaptive?earWeight(s)*(1+Math.min(1,Object.values(s?.errors||{}).reduce((a,b)=>a+b,0)/10))/(1+(used[i]||0))**2:1
+  });
+  used[id]=(used[id]||0)+1;ids.push(id)
+ }
+ while(ids.length){
+  const options=ids.filter(i=>i!==q.at(-1)?.id);
+  const pool=options.length?options:ids;
+  const max=Math.max(...pool.map(i=>used[i]));
+  // A two-choice ordinary quiz should not give away the answer by alternating.
+  const id=pickSound(c.adaptive?pool.filter(i=>used[i]===max):ids);
+  ids.splice(ids.indexOf(id),1);used[id]--;
+  q.push(earQuestion(c,id,q.at(-1)))
+ }
+ return {config:structuredClone(c),q,answers:[],review:[]}
+}
+function earMisses(z){return z.q.map((q,i)=>i).filter(i=>!soundCorrect(z.q[i].id,z.answers[i]))}
+function finishEarQuiz(z){
+ const medals=[];
+ z.q.forEach((q,i)=>{const m=earRecord(q,z.answers[i],'Quiz');if(m)medals.push(m)});
+ z.score=10-earMisses(z).length;
+ const key=earKey(z.config);
+ earData.best[key]=Math.max(z.score,earData.best[key]||0);
+ earData.history.unshift({key,score:z.score,date:Date.now(),fixed:0});
+ earData.history.length=Math.min(30,earData.history.length);
+ // One atomic snapshot holds answers, score and counters.
+ saveEar();if(medals.length)earCelebrate(medals)
+}
+// A modal above the picker or parked trail keeps Adventure out of the practice loop.
+function earCelebrate(ids){
+ try{
+  const el=document.createElement('div');el.className='earMedal';el.role='status';
+  el.textContent='Mastered! '+ids.map(questionName).join(', ');
+  ($('earLab').open?$('earLab'):document.body).append(el);
+  setTimeout(()=>el.remove(),2400);
+  if(!still&&!reducedMotion.matches)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320});
+  levelDing()
+ }catch{}
+}
+(()=>{
+ const lab=$('earLab'),d=earData,c=d.config;
+ const label=id=>id===12?'Perfect octave':id===19?'Dominant 7th':id===20?'Major 7th':names[id-1];
+ const btn=(action,title,cls='quiet',extra='')=>'<button class="'+cls+'" data-ear="'+action+'" '+extra+'>'+title+'</button>';
+ const row=(...parts)=>'<div class="earRow">'+parts.join('')+'</div>';
+ const pct=s=>s?.n?Math.round(100*earRate(s))+'%':'—';
+ const modes={free:'Free Practice',quiz:'Quiz'};
+ let view,free,filter='All';
+ function render(title,html){
+  lab.innerHTML='<div class="earTop">'+(view==='setup'?icon('note'):btn('setup','Setup'))+'<h2>'+title+'</h2>'+btn('exit','Exit')+'</div>'+html;
+  lab.scrollTop=0
+ }
+ function category(key,title,ids,selected,name){
+  return '<section><div class="earHeading"><b>'+title+'</b>'+btn(key+'All','Select All')+btn(key+'None','Deselect All')+'</div><div class="earGrid '+key+'">'+
+   ids.map(i=>btn(key+i,name(i),'quiet','aria-pressed="'+selected.includes(i)+'"')).join('')+'</div></section>'
+ }
+ function setup(){
+  view='setup';const quiz=c.mode==='quiz',z=d.quiz;
+  const error=!c.ids.length?'Choose at least one interval or chord.':c.ids.some(i=>!isChord(i))&&!c.ways.length?'Choose how to hear your intervals.':quiz&&c.ids.length<2?'Choose two or more sounds for a quiz.':'';
+  render('Practice',
+   (z?row(btn('resume',z.score==null?'Resume quiz · '+z.answers.length+'/10':'Last quiz · '+z.score+'/10','brass')):'')+
+   row(...Object.entries(modes).map(([k,v])=>btn(k,v,'quiet','aria-pressed="'+(k===c.mode)+'"')))+
+   category('i','Intervals',intervalIDs,c.ids,label)+category('w','Presentation',Object.keys(earWays),c.ways,k=>earWays[k])+
+   category('c','Chords',chordIDs,c.ids,label)+
+   (quiz?row(btn('adaptive','Personalized Practice · '+(c.adaptive?'On':'Off'),'quiet','aria-pressed="'+c.adaptive+'"')):'')+
+   '<p role="status">'+(error||(quiz?(c.adaptive?'10 sounds chosen from your recent results.':'10 questions · Feedback at the end.'):c.ids.length===1?'Listening only · Try a new pitch each time.':'Unlimited replays · No timer.'))+'</p>'+
+   row(btn('start',quiz?'Start quiz':c.ids.length===1?'Start listening':'Start practice','brass',error?'disabled':''),btn('stats','Musical Proficiency')))
+ }
+ function play(q,id=q.id){
+  try{
+   if(!audio())throw Error();
+   ctx.resume().catch(()=>{});
+   // Hold the first heard pitch constant for descending comparisons.
+   playQuestion(id,q.root+(q.way==='down'?q.id-(isChord(id)?0:id):0),q.way,ctx.currentTime+.04)
+  }catch{const e=lab.querySelector('.earPrompt');if(e)e.textContent='Audio unavailable. Try Replay.'}
+ }
+ function nextFree(){
+  const prev=free.q;
+  free.q=earQuestion({...c,adaptive:false},pickSound(c.ids),prev);
+  free.answer=null;free.number++;question(true)
+ }
+ function current(){
+  const z=d.quiz;
+  if(view==='free')return free.q;
+  return z.q[view==='quiz'?z.answers.length:earMisses(z)[z.review.length-(view==='reveal'?1:0)]]
+ }
+ function question(sound=false){
+  const z=d.quiz,f=view==='free',retry=!f&&view!=='quiz',q=current(),cfg=f?c:z.config;
+  const listening=f&&cfg.ids.length===1,answer=f?free.answer:retry?z.answers[z.q.indexOf(q)]:null;
+  const shown=view==='reveal'||f&&!!answer,correct=answer===q.id;
+  const count=f?free.number:retry?z.review.length+(shown?0:1):z.answers.length+1;
+  const total=f?'': ' / '+(retry?earMisses(z).length:10);
+  const title=retry?'Mistake Review':listening?'Listening':modes[view];
+  const text=listening?questionName(q.id):shown?(retry?(z.review.at(-1)===q.id?'You got it this time! ':'Listen for the difference. '):correct?'Correct! ':'Keep listening. ')+questionName(q.id):
+   retry?'You chose '+questionName(answer)+'. Try again.':view==='quiz'?'Choose a sound, then submit.':'Which sound did you hear?';
+  const buttons=cfg.ids.map(i=>btn('a'+i,label(i),'quiet','aria-pressed="'+(view==='quiz'&&z.pick===i)+'"')).join('');
+  render(title,'<div class="earCount" aria-live="polite">'+(retry?'Mistake ':'Question ')+count+total+(f&&!listening?' · '+free.c+' / '+free.n+' correct · '+pct(free):'')+'</div>'+
+   (f?'':'<progress aria-label="Question progress" value="'+count+'" max="'+(retry?earMisses(z).length:10)+'"></progress>')+
+   '<p class="earPrompt" role="status">'+text+'</p>'+
+   row(btn('play',shown?'Play correct':'Replay','brass'),shown&&!correct?btn('compare','Your answer · '+label(answer)):'')+
+   (listening||shown?row(btn('next',listening?'Next pitch':retry&&count===earMisses(z).length?'Finish review':'Next Question','brass')):
+    '<div class="earGrid answers">'+buttons+'</div>'+(retry?row(btn('reveal','Reveal Answer')):f?'':row(btn('submit','Submit answer','brass',z.pick?'':'disabled')))));
+  if(sound)play(q)
+ }
+ function results(){
+  view='results';const z=d.quiz,n=earMisses(z).length;
+  render('Quiz complete','<div class="earScore">'+z.score+' / 10</div><p>'+z.score*10+'% · Personal best '+d.best[earKey(z.config)]+'/10</p>'+
+   '<p>'+(n===0?'A perfect round!':z.score>=7?'Great listening! Keep building on it.':'Every round trains your ear. Take another listen.')+'</p>'+
+   '<p>'+n+' for review · '+d.history[0].fixed+' corrected</p>'+
+   (n>z.review.length?row(btn('review','Review Mistakes · '+(n-z.review.length)+' left','brass')):'')+
+   row(btn('repeat','Repeat quiz'),btn('setup','Change setup'))+row(btn('stats','Musical Proficiency'),btn('exit','Main menu')))
+ }
+ function review(answer){
+  const z=d.quiz,q=current();
+  if(answer===q.id){d.corrections++;d.history[0].fixed++}
+  z.review.push(answer);saveEar();view='reveal';question()
+ }
+ function start(config){
+  if(config.mode==='free'){view='free';free={n:0,c:0,number:0};nextFree();return}
+  if(d.quiz?.score==null&&d.quiz&&!confirm('Replace your unfinished quiz? Its answers will not count.'))return;
+  Object.assign(c,structuredClone(config));d.quiz=earQuiz(c);saveEar();view='quiz';question(true)
+ }
+ const ranks=['Not yet assessed','Developing','Progressing','Mastered'];
+ function stats(){
+  view='stats';
+  const get=i=>filter==='All'?d.stats[i]:d.stats[i]?.modes[filter];
+  function sum(ids,way){
+   const s={n:0,c:0};for(const i of ids){const a=way?d.stats[i]?.byWay?.[way]:get(i);s.n+=a?.n||0;s.c+=a?.c||0}
+   return pct(s)+' · '+s.c+'/'+s.n
+  }
+  function detail(id){
+   const s=get(id),r=earRank(s),a=s?.recent||[],p=a.length?Math.round(100*earMean(a)):0;
+   const delta=a.length===20?Math.round(100*(earMean(a.slice(10))-earMean(a.slice(0,10)))):null;
+   const pair=Object.entries(d.stats[id]?.errors||{}).sort((x,y)=>y[1]-x[1])[0];
+   return '<details data-rank="'+r+'"><summary>'+label(id)+' · '+ranks[r]+'<small>Recent '+(a.length?p+'%':'—')+' · Lifetime '+sum([id])+'</small><i style="width:'+p+'%"></i></summary>'+
+    (delta==null?'':'Last 10 vs prior 10 · '+(delta>0?'+':'')+delta+' percentage points<br>')+
+    (filter==='All'&&!isChord(id)?Object.entries(earWays).map(([k,v])=>v+' '+sum([id],k)).join('<br>'):'')+
+    (filter==='All'&&pair?'<br>Often heard as '+questionName(+pair[0])+' · '+pair[1]:'')+'</details>'
+  }
+  const pair=earConfusion(earAll);
+  render('Musical Proficiency',row(...['All','Adventure','Free','Quiz'].map(m=>btn('f'+m,m,'quiet','aria-pressed="'+(m===filter)+'"')))+
+   '<p>Lifetime '+sum(earAll)+' correct · '+d.corrections+' total corrections</p><p>Ratings use the latest 20 attempts, starting at 10.</p>'+
+   (filter==='All'&&pair?row(btn('suggest','Try a paired quiz · '+questionName(pair[0])+' and '+questionName(pair[1])+' · '+pair[2]+' mix-ups','brass')):'')+
+   '<details><summary>Quiz history · Last 30</summary>'+d.history.map(h=>{
+    const [ids,ways,adaptive]=h.key.split('/');
+    return '<p>'+new Date(h.date).toLocaleDateString()+' · '+h.score+'/10 · Best '+Number(d.best[h.key])+'/10 · '+h.fixed+' corrected<br>'+ids.split('.').map(Number).map(label).join(', ')+' · '+(ways==='chord'?'Chords':ways.split('.').map(w=>earWays[w]).join(', '))+(adaptive==='1'?' · Personalized':'')+'</p>'
+   }).join('')+'</details><h3>Intervals · '+sum(intervalIDs)+'</h3>'+
+   (filter==='All'?Object.entries(earWays).map(([k,v])=>v+' '+sum(intervalIDs,k)).join('<br>'):'')+
+   intervalIDs.map(detail).join('')+'<h3>Chords · '+sum(chordIDs)+'</h3>'+chordIDs.map(detail).join(''))
+ }
+ document.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>{
+  if(trek&&!trek.parked&&!trek.over)return;
+  setup();lab.showModal()
+ });
+ lab.onclick=e=>{
+  const b=e.target.closest('button'),k=b?.dataset.ear,z=d.quiz;
+  if(!k||b.disabled||!lab.contains(b))return;
+  if(k==='exit'){lab.close();return}
+  if(k==='setup')return setup();
+  if(k==='stats'){filter='All';return stats()}
+  if(k==='resume')return z.score==null?(view='quiz',question(true)):results();
+  if(k==='start')return start(c);
+  if(k==='repeat')return start(z.config);
+  if(k==='review'){view='retry';return question(true)}
+  if(k==='reveal')return review(null);
+  if(k==='suggest')return start({ids:earConfusion(earAll).slice(0,2).sort((a,b)=>a-b),ways:Object.keys(earWays),adaptive:true,mode:'quiz'});
+  if(view==='stats'){filter=k.slice(1);return stats()}
+  if(view==='setup'){
+   const top=lab.scrollTop;
+   if(k in modes)c.mode=k;
+   else if(k==='adaptive')c.adaptive=!c.adaptive;
+   else{
+    const w=k[0]==='w',key=w?'ways':'ids',pool=w?Object.keys(earWays):earAll;
+    const group=w?pool:k[0]==='i'?intervalIDs:chordIDs;
+    const selected=new Set(c[key]);
+    for(const id of group){
+     if(k.endsWith('All'))selected.add(id);
+     else if(k.endsWith('None'))selected.delete(id);
+     else if(k===k[0]+id){if(selected.has(id))selected.delete(id);else selected.add(id)}
+    }
+    c[key]=pool.filter(i=>selected.has(i))
+   }
+   saveEar();setup();lab.scrollTop=top;lab.querySelector('[data-ear='+k+']')?.focus({preventScroll:true});return
+  }
+  if(k==='play')return play(current());
+  if(k==='compare')return play(current(),view==='free'?free.answer:z.answers[z.q.indexOf(current())]);
+  if(k==='next'){
+   if(view==='free')return nextFree();
+   if(z.review.length===earMisses(z).length)return results();
+   view='retry';return question(true)
+  }
+  if(k==='submit'&&view==='quiz'&&z.pick&&z.answers.length<10){
+   z.answers.push(z.pick);delete z.pick;
+   if(z.answers.length===10){finishEarQuiz(z);return results()}
+   saveEar();question(true);return
+  }
+  if(!/^a\d+$/.test(k))return;
+  const id=+k.slice(1);
+  if(view==='quiz'){
+   z.pick=id;saveEar();
+   for(const chip of lab.querySelectorAll('.answers button'))chip.setAttribute('aria-pressed',String(chip===b));
+   lab.querySelector('[data-ear=submit]').disabled=false;return
+  }
+  if(view==='retry')return review(id);
+  if(view==='free'&&!free.answer&&c.ids.length>1){
+   free.answer=id;free.n++;free.c+=+soundCorrect(free.q.id,id);
+   const medal=earRecord(free.q,id,'Free');saveEar();question();if(medal)earCelebrate([medal])
+  }
+ }
+})();
 saveSacred();saveShop();saveAbilityPrefs();wear();
-if(practiceMode)beginPractice();else if(!launchSelectedStarterOnBoot())startOpening();
+if(practiceMode)beginPractice();
+else if(openingAlreadySeen()){
+ rememberOpening();
+ if(!launchSelectedStarterOnBoot())finishOpening()
+}else startOpening();
 scheduleBurn();
 </script></body></html>
